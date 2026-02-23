@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Whispering Web - ASMR Magic ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #e0d4ff;
+            text-shadow: 0 0 20px #9d4edd, 0 0 40px #9d4edd;
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #9d4edd, 0 0 40px #9d4edd; }
+            50% { text-shadow: 0 0 30px #e0aaff, 0 0 60px #e0aaff, 0 0 80px #9d4edd; }
+        }
+
+        .image-frame {
+            position: relative;
+            margin: 30px auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #9d4edd, #e0aaff);
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(157, 78, 221, 0.5);
+            max-width: 100%;
+        }
+
+        .image-frame img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .whisper-text {
+            font-size: 24px;
+            color: #c8b6ff;
+            margin: 30px 0;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .sound-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .sound-btn {
+            padding: 15px 25px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 16px;
+            background: rgba(157, 78, 221, 0.3);
+            border: 2px solid #9d4edd;
+            border-radius: 50px;
+            color: #e0d4ff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sound-btn:hover {
+            background: rgba(157, 78, 221, 0.6);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #9d4edd;
+        }
+
+        .sound-btn.playing {
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .floating {
+            position: fixed;
+            font-size: 30px;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #e0aaff;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .message-box p {
+            color: #c8b6ff;
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .click-hint {
+            color: #9d4edd;
+            font-size: 14px;
+            margin-top: 20px;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating" style="top: 10%; left: 10%;">✨</div>
+    <div class="floating" style="top: 20%; right: 15%; animation-delay: 1s;">🌸</div>
+    <div class="floating" style="bottom: 20%; left: 20%; animation-delay: 2s;">💜</div>
+    <div class="floating" style="bottom: 10%; right: 10%; animation-delay: 3s;">⭐</div>
+
+    <div class="container">
+        <h1>🤫 ASMR World 🌙</h1>
+        
+        <div class="image-frame">
+            <img id="asmrImage" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" alt="Relaxing ASMR Image">
+        </div>
+        
+        <div class="whisper-text">
+            "Welcome, dear listener... 🦋<br>
+            Relax your mind... let all worries fade away...<br>
+            You're safe here... 🕯️"
+        </div>
+        
+        <div class="sound-buttons">
+            <button class="sound-btn" onclick="playASMR(this, '🔇')">🤫 Shush</button>
+            <button class="sound-btn" onclick="playASMR(this, '💭')">💭 Thinking</button>
+            <button class="sound-btn" onclick="playASMR(this, '🌸')">🌸 Flower</button>
+            <button class="sound-btn" onclick="playASMR(this, '✨')">✨ Sparkle</button>
+            <button class="sound-btn" onclick="playASMR(this, '🕯️')">🕯️ Candle</button>
+            <button class="sound-btn" onclick="playASMR(this, '🦋')">🦋 Butterfly</button>
+        </div>
+        
+        <div class="message-box">
+            <p>"The whispers of the universe speak to those who listen... 🌙✨"</p>
+        </div>
+        
+        <p class="click-hint">✨ Click the buttons for magic ✨</p>
+    </div>
+
+    <script>
+        function playASMR(btn, emoji) {
+            btn.classList.add('playing');
+            btn.textContent = emoji + ' Playing...';
+            
+            // Visual effects
+            createSparkles();
+            
+            setTimeout(() => {
+                btn.classList.remove('playing');
+                btn.textContent = emoji + ' ' + btn.textContent.split(' ')[1];
+            }, 2000);
+        }
+        
+        function createSparkles() {
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 3000);
+            }
+        }
+        
+        // Add floating particles
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() < 0.05) {
+                const particle = document.createElement('div');
+                particle.textContent = '✨';
+                particle.style.position = 'fixed';
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.fontSize = (10 + Math.random() * 20) + 'px';
+                particle.style.animation = 'float 2s ease-out forwards';
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 2000);
+            }
+        });
+        
+        // Whisper text typing effect
+        const whispers = document.querySelector('.whisper-text');
+        whispers.style.animationDelay = '0s';
+    </script>
+</body>
+</html>
